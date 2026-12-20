@@ -47,7 +47,11 @@ p{margin:0}
 .field{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}
 .field:last-child{border-bottom:0}
 .field label{width:84px;flex-shrink:0}
-.field input{flex:1;border:0;outline:0;background:transparent;min-height:44px;font-size:17px}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;min-height:44px;font-size:17px}
+@media(max-width:340px){.fph input{font-size:15px}.fph select{width:68px}}
+.fph{gap:8px}
+.fph label{width:auto}
+.field select{flex:0 0 auto;width:78px;border:0;outline:0;background:#F4F6F8;border-radius:8px;min-height:40px;padding:0 4px;font:600 16px inherit;color:inherit;text-overflow:ellipsis}
 .nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DFE3E8;z-index:5}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;min-height:48px;text-decoration:none;color:var(--mute);font-size:12px}
 .nav a.on{color:var(--pri);font-weight:600}
@@ -145,6 +149,10 @@ function load(){var t=null;try{t=localStorage.getItem(KEY)}catch(e){}if(!t){try{
 function save(){var t=JSON.stringify(S);try{localStorage.setItem(KEY,t)}catch(e){}try{window.name=JSON.stringify({k:KEY,v:S})}catch(e){}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}return null}
 load();
+var CC=[["998","O'zbekiston",[2,3,2,2],9,9],["7","Rossiya, Qozog'iston",[3,3,2,2],10,10],["996","Qirg'iziston",[3,3,3],9,9],["992","Tojikiston",[2,3,2,2],9,9],["993","Turkmaniston",[2,2,2,2],8,8],["994","Ozarbayjon",[2,3,2,2],9,9],["90","Turkiya",[3,3,2,2],10,10],["1","AQSh, Kanada",[3,3,4],10,10],["82","Janubiy Koreya",[2,4,4],9,10],["49","Germaniya",[3,4,4],10,11],["44","Buyuk Britaniya",[4,3,3],10,10],["48","Polsha",[3,3,3],9,9],["971","BAA",[2,3,4],9,9],["966","Saudiya Arabistoni",[2,3,4],9,9],["86","Xitoy",[3,4,4],11,11],["81","Yaponiya",[2,4,4],10,10],["91","Hindiston",[5,5],10,10],["0","Boshqa davlat",[3,3,3,3,3],8,15]];
+function ccOf(code){for(var i=0;i<CC.length;i++)if(CC[i][0]===code)return CC[i];return CC[0]}
+function ccFmt(c,d){d=String(d||"").replace(/\D/g,"").slice(0,c[4]);var out=[],i=0;c[2].forEach(function(n){if(i<d.length){out.push(d.slice(i,i+n));i+=n}});if(i<d.length)out.push(d.slice(i));return out.join(" ")}
+function ccHint(c){if(c[0]==="0")return "kod bilan: 39 333 123 456";var s="9012345678901".slice(0,c[3]);return ccFmt(c,s)}
 function ev(t,g){S.ev.unshift({t:t,g:g||"",at:Date.now(),ph:S.user?S.user.ph:""});if(S.ev.length>300)S.ev.length=300;save()}
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -200,7 +208,7 @@ function vLogin(){return '<div class="wrapA"><div class="col narrow" style="padd
  '<form id="lf" class="col"><div class="card" style="padding:0 16px">'+
  '<div class="field"><label for="fn">Ism</label><input id="fn" autocomplete="given-name" placeholder="Aziza" maxlength="30" value="'+esc((route.lf||{}).fn||"")+'"></div>'+
  '<div class="field"><label for="ln">Familiya</label><input id="ln" autocomplete="family-name" placeholder="Karimova" maxlength="30" value="'+esc((route.lf||{}).ln||"")+'"></div>'+
- '<div class="field"><label for="ph">Telefon</label><b>+998</b><input id="ph" type="tel" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" value="'+esc((route.lf||{}).ph||"")+'"></div></div>'+
+ '<div class="field fph"><label for="ph">Telefon</label><select id="cc" aria-label="Davlat kodi">'+CC.map(function(c){return '<option value="'+c[0]+'"'+(((route.lf||{}).cc||"998")===c[0]?' selected':'')+'>'+(c[0]==="0"?"Boshqa davlat":"+"+c[0]+"  "+c[1])+'</option>'}).join("")+'</select><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="'+ccHint(ccOf((route.lf||{}).cc||"998"))+'" maxlength="24" value="'+esc((route.lf||{}).ph||"")+'"></div></div>'+
  '<button class="btn" type="submit">Kirish</button></form>'+
  '<p class="mute" style="text-align:center;font-size:15px">Kursga yozilgan raqamingizni kiriting. Kira olmasangiz, ustozga yozing.</p>'+
  '</div></div>'}
@@ -250,7 +258,7 @@ function people(){var L=SAMPLE.map(function(s){return {fn:s[0],ln:s[1],ph:s[2],g
  if(S.user)L.unshift({fn:S.user.fn,ln:S.user.ln,ph:S.user.ph,grp:"Demo guruh",men:"—",v:S.vids.length,last:(S.ev[0]||{at:Date.now()}).at,me:1});
  Object.keys(S.seen).forEach(function(ph){if(S.user&&ph===S.user.ph)return;var p=S.seen[ph];L.splice(1,0,{fn:p.fn,ln:p.ln,ph:ph,grp:"Demo guruh",men:"—",v:p.v||0,last:p.at})});return L}
 function stat(p){if(S.black.indexOf(p.ph)>=0)return '<span class="chip c-bad">Bloklangan</span>';if(Date.now()-p.last>7*864e5)return '<span class="chip c-off">Kirmayapti</span>';if(!p.v)return '<span class="chip c-warn">Video yo\'q</span>';return '<span class="chip c-ok">Faol</span>'}
-function phf(p){return "+998 "+p.slice(0,2)+" "+p.slice(2,5)+" "+p.slice(5,7)+" "+p.slice(7)}
+function phf(p){p=String(p||"");if(p.length===9)return "+998 "+ccFmt(ccOf("998"),p);var best=null;CC.forEach(function(c){if(c[0]!=="0"&&c[0]!=="998"&&p.indexOf(c[0])===0&&(!best||c[0].length>best[0].length))best=c});return best?"+"+best[0]+" "+ccFmt(best,p.slice(best[0].length)):"+"+ccFmt(ccOf("0"),p)}
 function vAdmin(){var P=people(),q=(route.q||"").toLowerCase();
  if(route.st){var p=P.filter(function(x){return x.ph===route.st})[0];if(p)return vStudent(p)}
  var L=P.filter(function(p){return !q||(p.fn+" "+p.ln).toLowerCase().indexOf(q)>=0||p.ph.indexOf(q.replace(/\D/g,""))>=0&&q.replace(/\D/g,"")});
@@ -281,12 +289,14 @@ function copy(t,btn){function ok(){btn.textContent="Nusxalandi";ev("copy");setTi
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
  function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()}catch(e){btn.textContent="Nusxalanmadi"}}}
 app.addEventListener("submit",function(e){if(e.target.id!=="lf")return;e.preventDefault();
- var fn=document.getElementById("fn").value.trim(),ln=document.getElementById("ln").value.trim(),ph=document.getElementById("ph").value.replace(/\D/g,"");route.lf={fn:fn,ln:ln,ph:document.getElementById("ph").value};
+ var fn=document.getElementById("fn").value.trim(),ln=document.getElementById("ln").value.trim(),cc=ccOf(document.getElementById("cc").value),nat=document.getElementById("ph").value.replace(/\D/g,""),ph=cc[0]==="998"?nat:(cc[0]==="0"?nat:cc[0]+nat);route.lf={fn:fn,ln:ln,ph:document.getElementById("ph").value,cc:cc[0]};
  if(!fn||!ln){route.err="Ism va familiyani yozing.";return render()}
- if(ph.length!==9){route.err="Telefon raqam 9 ta raqamdan iborat bo'lishi kerak.";return render()}
- if(ph.slice(0,2)==="00"){route.err="Bu raqam kursda topilmadi. Kursga yozilgan raqamingizni kiriting.";return render()}
+ if(nat.length<cc[3]||nat.length>cc[4]){route.err=cc[0]==="0"?"Raqamni davlat kodi bilan to'liq yozing (8–15 ta raqam).":"Bu davlat uchun telefon raqam "+(cc[3]===cc[4]?cc[3]:cc[3]+"–"+cc[4])+" ta raqamdan iborat bo'lishi kerak.";return render()}
+ if(nat.slice(0,2)==="00"){route.err="Bu raqam kursda topilmadi. Kursga yozilgan raqamingizni kiriting.";return render()}
  if(S.black.indexOf(ph)>=0){route.err="Bu raqam uchun kirish yopilgan. Ustozga yozing.";return render()}
  S.user={fn:fn,ln:ln,ph:ph,seed:(hash(ph)%9000000)+1000000,since:Date.now()};S.seen[ph]={fn:fn,ln:ln,at:Date.now(),v:S.vids.length};route={p:"home",tab:"all"};ev("login");render()});
+app.addEventListener("input",function(e){if(e.target.id==="ph"){var c=ccOf(document.getElementById("cc").value),v=ccFmt(c,e.target.value);if(v!==e.target.value)e.target.value=v;return}});
+app.addEventListener("change",function(e){if(e.target.id==="cc"){var c=ccOf(e.target.value),p=document.getElementById("ph");p.placeholder=ccHint(c);p.value=ccFmt(c,p.value);p.focus()}});
 app.addEventListener("input",function(e){if(e.target.id==="aq"){route.q=e.target.value;var pos=e.target.selectionStart;render();var n=document.getElementById("aq");n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}});
 app.addEventListener("change",function(e){var t=e.target,g=route.g&&G(route.g);if(!g)return;
  if(t.dataset.f){selOf(g)[t.dataset.f]=t.value;save();render()}
