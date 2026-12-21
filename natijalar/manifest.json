@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "files": {
+  "beamng/index.html": "b5d693d76a0ef8a3db9fc31268443fce639e4d12228883a0bd9c1f772353f20d",
+  "beamng/css/style.css": "5b6476554da10fae5f2adac6edf772b8cb787b87eac47903d7ff7cd5e3070263",
+  "beamng/fonts/inter.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+  "beamng/img/hero.jpg": "2fbb1a400bdee304ce90f11df3a7d5a78431af53385b8a7f0ae05bd01c0e58a2",
+  "beamng/img/logo-dark.png": "4ad586a4ef6700b4b89dc2369e6244650bc222f9ff0f849732bd17669358528d",
+  "beamng/img/logo.png": "15a75fd9c70a80b3c8b6d0e15493add571308485ca9dac3accb02e1e46a148b9",
+  "beamng/img/oybek.jpg": "a18e3182b82dc838eb1940499c3926657f2f391a56210ee52a2297628da7e7f6",
+  "beamng/js/app.js": "1fc7c9df1bf31b49c6e32a37048000a2cb23e17522eda9ce45b344fb63351386"
+ }
+}
