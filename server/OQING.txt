@@ -1,0 +1,24 @@
+YouTubeAI.uz: server fayllari
+
+Bu papkadagi fayllar hostingdagi /home/natijal1/youtubeai.uz/ papkasiga qo'yiladi
+(index.html turgan joyga). public_html papkasiga TEGMANG.
+
+1. cPanel > File Manager > youtubeai.uz papkasini oching.
+2. Shu zip faylni yuklang (Upload) va oching (Extract). Ichidagi api.php, admin.php,
+   lib.php, config.php va data papkasi index.html bilan bir joyda turishi kerak.
+3. config.php ni oching (Edit) va ikkita qatorni to'ldiring:
+   'menta_key'       - Menta bergan kalit (usk_ bilan boshlanadi)
+   'admin_password'  - admin panel uchun o'zingiz o'ylagan parol (kamida 10 belgi)
+   Saqlang (Save Changes).
+4. Tekshirish: brauzerda https://youtubeai.uz/admin.php ni oching, parolni yozing.
+   Pastdagi "Raqamni Menta'da tekshirish" ga o'zingiz bilgan o'quvchi raqamini yozing.
+   Ism, guruh va mentor chiqsa, hammasi ishlayapti.
+5. Shundan keyin Claude'ga "tayyor" deb yozing: u saytning yangi versiyasini chiqaradi
+   va o'quvchilar faqat kursdagi raqami bilan kira oladigan bo'ladi.
+
+Fayllar:
+  api.php     - sayt raqamni shu orqali tekshiradi
+  admin.php   - admin panel
+  lib.php     - umumiy kod
+  config.php  - kalit va parol (hech kimga yubormang)
+  data/       - kirgan o'quvchilar ro'yxati shu yerda saqlanadi
