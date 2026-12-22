@@ -1,0 +1,15 @@
+4 ta yangi o'yin (2026-12-22)
+
+oyinlar/   - har bir o'yinning tayyor sahifasi (sayt o'yinlari bilan bir xil tuzilishda)
+rasmlar/   - o'yin kartochkasi uchun rasm (640x400)
+manba/     - o'yin kodi (kit.js + o'yin fayli; core.js saytdagi bilan bir xil)
+sozlamalar.json - saytdagi o'yinlar ro'yxatiga qo'shiladigan yozuvlar
+
+Saytdagi nomi va identifikatori:
+duel  - Qilichboz sharlar      (Shorts va uzun video)
+rps   - Tosh, qaychi, qog'oz   (Shorts)
+power - x2 mi yoki +3 mi?      (Shorts)
+sort  - Ranglarni saralash     (Shorts va uzun video)
+
+Bo'lim: "Yangi o'yinlar" (ro'yxat tepasida), hammasida YANGI belgisi.
+E'lon matni: 4 ta yangi o'yin qo'shildi: Qilichboz sharlar, Tosh-qaychi-qog'oz, "x2 mi yoki +3 mi?" va Ranglarni saralash. Ular ro'yxat tepasida, YANGI belgisi bilan turadi.
